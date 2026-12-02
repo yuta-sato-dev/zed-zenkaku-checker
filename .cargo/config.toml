@@ -1,0 +1,4 @@
+[build]
+# Windows の UNC パス (\\wsl.localhost\...) 上では、インクリメンタルコンパイルの
+# ロックファイルが作れず失敗する。拡張は小さいので無効にしても影響は軽微。
+incremental = false
