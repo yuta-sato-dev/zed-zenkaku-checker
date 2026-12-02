@@ -24,10 +24,6 @@ impl Kind {
         }
     }
 
-    pub fn from_id(id: &str) -> Option<Kind> {
-        ALL_KINDS.into_iter().find(|k| k.id() == id)
-    }
-
     fn label(self) -> &'static str {
         match self {
             Kind::IdeographicSpace => "全角スペース",
