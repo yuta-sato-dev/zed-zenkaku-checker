@@ -1,0 +1,46 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, exe: ".exe" }
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, exe: "" }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, exe: "" }
+          - { os: macos-13, target: x86_64-apple-darwin, exe: "" }
+          - { os: macos-latest, target: aarch64-apple-darwin, exe: "" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Test
+        run: cargo test --manifest-path server/Cargo.toml
+      - name: Build
+        run: cargo build --release --manifest-path server/Cargo.toml --target ${{ matrix.target }}
+      - name: Package
+        shell: bash
+        run: |
+          name="zenkaku-checker-server"
+          bin="server/target/${{ matrix.target }}/release/${name}${{ matrix.exe }}"
+          mkdir dist
+          cp "$bin" "dist/${name}${{ matrix.exe }}"
+          cd dist
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            7z a "../${name}-${{ matrix.target }}.zip" "${name}${{ matrix.exe }}"
+          else
+            zip "../${name}-${{ matrix.target }}.zip" "${name}"
+          fi
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: zenkaku-checker-server-${{ matrix.target }}.zip
