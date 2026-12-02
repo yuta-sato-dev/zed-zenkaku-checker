@@ -1,0 +1,32 @@
+id = "zenkaku-checker"
+name = "Zenkaku Checker"
+version = "0.1.0"
+schema_version = 1
+authors = ["yuta-sato-dev"]
+description = "Highlights full-width spaces and look-alike characters (NBSP, zero-width, full-width ASCII) as diagnostics."
+repository = "https://github.com/yuta-sato-dev/zed-zenkaku-checker"
+
+[language_servers.zenkaku-checker]
+name = "Zenkaku Checker"
+languages = [
+  "Plain Text",
+  "Markdown",
+  "JSON",
+  "JSONC",
+  "YAML",
+  "TOML",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "TypeScript",
+  "TSX",
+  "Python",
+  "Rust",
+  "Go",
+  "C",
+  "C++",
+  "Java",
+  "Ruby",
+  "PHP",
+  "Shell Script",
+]
