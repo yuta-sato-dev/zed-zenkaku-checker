@@ -13,18 +13,25 @@ Zed で全角スペース(U+3000)と半角スペースを見分けられない�
 
 ## 仕組み
 
-- `src/lib.rs` … Zed 拡張(Rust/WASM)。npm から言語サーバーを導入し、Zed 同梱の Node で起動します。
-- `server/` … 検出を行う Node 製 LSP(`zenkaku-checker-server`)。
+- `src/lib.rs` … Zed 拡張(Rust/WASM)。GitHub Release から言語サーバーのバイナリを取得して起動します(PATH 上に `zenkaku-checker-server` があればそちらを優先)。
+- `server/` … 検出を行う Rust 製 LSP(`zenkaku-checker-server`)。Node 等のランタイムは不要です。
 
 ## 開発用インストール
 
 1. Rust を rustup で導入する(`wasm32-wasip2` ターゲットは Zed が自動追加)。
-2. `server/` を npm に公開する(拡張は `npm_install_package` で取得するため必須)。
+2. サーバーを手元でビルドして PATH に置く(リリース前の動作確認用):
    ```
-   cd server && npm install && npm run build && npm publish
+   cargo install --path server
    ```
 3. Zed で `zed: install dev extension` を実行し、このリポジトリを選ぶ。
 4. 不具合時は `zed: open log` を確認する。
+
+## リリース
+
+`v0.1.0` のようなタグを push すると、GitHub Actions が 5 ターゲット
+(Windows x64 / Linux x64・arm64 / macOS x64・arm64)のバイナリを
+`zenkaku-checker-server-<target>.zip` として Release に添付します。
+拡張は最新リリースからこの zip を取得します。
 
 ## 設定 (settings.json)
 
@@ -51,7 +58,7 @@ Zed で全角スペース(U+3000)と半角スペースを見分けられない�
 ## 開発
 
 ```
-cd server && npm test
+cargo test --manifest-path server/Cargo.toml
 ```
 
 ## ライセンス
