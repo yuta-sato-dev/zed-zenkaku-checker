@@ -1,1 +1,3 @@
+mod detect;
+
 fn main() {}
